@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Elegance Couture - Polo Shirt</title>
+
+    <!-- External CSS library para sa mga icon at para makuha namen ang mga icon link -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- JavaScript code para sa mga interactive functionalities -->
+    <script>
+        const CONFIGURATION = {
+        "locations": [
+          {"title":"Luxe Elegance Couture","address1":"Blk 33 Lot 15 Cristo Rey, Capas, Tarlac","address2":"Capas, Tarlac, Philippines","coords":{"lat":15.3592276,"lng":120.5323311}},
+          {"title":"Luxe Elegance Couture","address1":"Blk 33 Lot 15 Cristo Rey, Capas, Tarlac","address2":"Capas, Tarlac, Philippines","coords":{"lat":15.3610662,"lng":120.5376303},"placeId":"ChIJ5U3-RgzBljMRPzV72xrubC8"}
+        ],
+        "mapOptions": {"center":{"lat":38.0,"lng":-100.0},"fullscreenControl":true,"mapTypeControl":false,"streetViewControl":false,"zoom":4,"zoomControl":true,"maxZoom":17,"mapId":""},
+        "mapsApiKey": "AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg",
+        "capabilities": {"input":true,"autocomplete":true,"directions":false,"distanceMatrix":true,"details":false,"actions":false}
+      };
+      document.addEventListener('DOMContentLoaded', async () => {
+  await customElements.whenDefined('gmpx-store-locator');
+  const locator = document.querySelector('gmpx-store-locator');
+  locator.configureFromQuickBuilder(CONFIGURATION);
+});
+        // Array para sa pagtawag sa mga item sa shopping cart para collectahin
+        let cartItems = [];
+
+        // Variable para sa kunin ng kabuuang halaga ng mga item sa cart
+        let cartTotal = 0;
+
+        // Ito ay para sa pagdagdag ng mga item sa shopping cart
+        function addToCart(productName, productPrice) {
+            cartItems.push({ name: productName, price: productPrice });
+            cartTotal += productPrice;
+            updateCartDisplay();
+        }
+
+        // Ito ay para sa pagtanggal ng mga item sa shopping cart
+        function removeCartItem(index) {
+            const removedItem = cartItems.splice(index, 1)[0];
+            cartTotal -= removedItem.price;
+            updateCartDisplay();
+        }
+
+        // Ito ay para sa pag-update ng display ng shopping cart
+        function updateCartDisplay() {
+            const cartItemsList = document.getElementById("cart-items");
+            const cartTotalDisplay = document.getElementById("cart-total");
+
+            cartItemsList.innerHTML = "";
+
+            cartItems.forEach((item, index) => {
+                const listItem = document.createElement("li");
+                listItem.textContent = `${item.name} - $${item.price}`;
+
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "Remove";
+                removeButton.onclick = () => removeCartItem(index);
+
+                listItem.appendChild(removeButton);
+                cartItemsList.appendChild(listItem);
+            });
+
+            cartTotalDisplay.textContent = cartTotal;
+        }
+
+        // Function para sa pagpapakita ng checkout form
+        function checkout() {
+            document.getElementById("shopping-cart").style.display = "none";
+            document.getElementById("checkout-form").style.display = "block";
+        }
+
+        // Function para sa pag-proseso ng order dito nag fifillup at pagpapakita ng mensahe ng order confirmation
+        function orderDone() {
+            const name = document.getElementById("name").value;
+            const address = document.getElementById("address").value;
+            const mobile = document.getElementById("mobile").value;
+
+        // Alert popup na may mga detalye ng order    
+            alert(`Thank you, ${name}! Your order is confirmed! We'll start processing it right away. Thank you!`);
+
+        // Dito ay pagkatapos matapos ang pag order ito ay mag rereset  
+            cartItems = [];
+            cartTotal = 0;
+            updateCartDisplay();
+            document.getElementById("checkout-form").reset();
+            document.getElementById("order-confirmation").style.display = "block";
+        }
+    </script>
+    <!-- Internal CSS styles para layout at iba pang pagpapaganda ng website -->
+    <style>
+        html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+gmpx-store-locator {
+  width: 100%;
+  height: 50%;
+
+  /* These parameters customize the appearance of Locator Plus. See the documentation at
+     https://github.com/googlemaps/extended-component-library/blob/main/src/store_locator/README.md
+     for more information. */
+  --gmpx-color-surface: #fff;
+  --gmpx-color-on-surface: #212121;
+  --gmpx-color-on-surface-variant: #757575;
+  --gmpx-color-primary: #1967d2;
+  --gmpx-color-outline: #e0e0e0;
+  --gmpx-fixed-panel-width-row-layout: 28.5em;
+  --gmpx-fixed-panel-height-column-layout: 65%;
+  --gmpx-font-family-base: "Roboto", sans-serif;
+  --gmpx-font-family-headings: "Roboto", sans-serif;
+  --gmpx-font-size-base: 0.875rem;
+  --gmpx-hours-color-open: #188038;
+  --gmpx-hours-color-closed: #d50000;
+  --gmpx-rating-color: #ffb300;
+  --gmpx-rating-color-empty: #e0e0e0;
+}
+
+        /* Mga styles para sa kabuuang website */
+        body {
+            font-family: monospace;
+            margin: 0;
+            padding: 0;
+            background-color: #D0AB99;
+            
+        }
+
+        /* Ito ang parent name ng aming Contact para sa Color style para sa aming email address  */
+        .Contact{
+            color: #000;
+        }
+
+        /* Mga styles para sa header */
+        h1 {
+            margin-top: 20px;
+            text-align: center;
+            color: #533317;
+            text-shadow: 4px 2px 2px grey;
+            font-size: 75px;
+            font-family: 'Dancing Script', cursive;
+        }
+        h2{
+            font-family: 'Courier New', Courier, monospace;
+            
+        }
+
+        /* Ito ang parent name ng aming Totals para mahiwalay at hindi magkapareho sa aming iba pang mga paragraph para sa Color style para sa aming email address  */
+        .totals{
+            color: #000;
+        }
+
+        /* Mga styles para sa paragraph */
+        p {
+            text-align: center;
+            font-family: bold;
+        }
+
+        /* Mga styles para sa mga product images */
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 10px 0;
+            
+        }
+        
+        /* Mga styles para sa bawat product sa container para sa pag dagdag kaayusan at para maging maganda tignan ang mga product */
+        .product {
+            width: calc(25% - 40px);
+            text-align: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-sizing: border-box;
+            margin: 20px;
+        }
+
+        /* Mga styles para sa mga paragraph sa loob ng product container para maging maayos ang layout ng sulat nito sa loob */
+        .product p {
+            margin: 10px 0;
+        }
+
+        /* Mga styles para sa add-to-cart buttons para mas ang button nag dagdag kame ng kulay at para mas maganda ito tignan */
+        .product button {
+            background-color: #ff0000;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* Hover effect para sa add-to-cart buttons na pag pinindot ang add to cart sa product ito ay may animation */
+        .product button:hover {
+            background-color: #cc0000;
+        }
+
+        /* Mga styles para sa product at i layout para mag bigay space sa mga bawat product */
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+       
+        /* Mga styles para sa footer */
+        footer {
+            background-color: #D4C7AF;
+            color: #000000;
+            text-align: center;
+            padding: 10px;
+            bottom: 0;
+            width: 100%;
+            margin-top: 10px;
+            font-size: larger;
+            box-shadow: 0 0 2px black;
+        }
+        
+        /* Mga styles para sa navigation links dito kung saan ang mga bawat pages para sa pag pindot sa mga tops, womensshoes, pants, at iba pa ay para maging makulay tignan ang aming font at iba pang nasa loob ng border box */
+        .tops a,
+        .womenshoes a,
+        .mensshoes a,
+        .pantsmen a,
+        .pantswomen a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 2px 2px 2px rgb(0, 0, 0);
+            font-size: 24px;
+            padding: 10px;
+            position: relative;
+        
+        /* Mga styles para sa navigation links dito naman kung saan ang mga bawat pages para sa pag pindot sa mga tops, womensshoes, pants, at iba ay para maganda tignan at magkaroon ng annimation */
+        }
+        .tops a::after,
+        .womenshoes a::after,
+        .mensshoes a::after,
+        .pantsmen a::after,
+        .pantswomen a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgb(0, 0, 0);
+            height: 3px;
+            transform: scale(0);
+            transition: 0.7s transform cubic-bezier(0.06, 0.9, 0.28, 1);
+        }
+
+        /* Mga styles para sa navigation links dito naman kung saan ang mga bawat pages para sa pag pindot sa mga tops, womensshoes, pants, at iba ito ay nag mimintain ng animation para sa pag labas nito */
+        .tops a:hover::after,
+        .womenshoes a:hover::after,
+        .mensshoes a:hover::after,
+        .pantsmen a:hover::after,
+        .pantswomen a:hover::after {
+            transform: scale(1);
+        }
+
+        /* Mga styles para sa navigation links dito naman kung saan ang mga bawat pages para sa pag pindot sa mga tops, womensshoes, pants, at iba ito naman dito nakapaloob ang mga fonts at color ng fonts nito sa loob ng mga navigation links */
+        .tops
+        .womenshoes
+        .mensshoes
+        .pantsmen
+        .pantswomen {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 2px 2px 2px rgb(0, 0, 0);
+        }
+
+        /* Nag declared kame ng class na intro para dito ang font ng info ay mahiwalay pa sa font ng iba */
+        .intro{
+            font-size: 25px;
+            color: #000;
+        } 
+    </style>
+    </div>
+</head>
+<body>
+    <!-- Dito naman kung saan linalagay ang pangalan ng aming bussiness -->
+    <h1><b>Welcome to <br>Luxe Elegance Couture</b></h1>
+
+    <!-- Paragraph na nagpapakilala -->
+    <hr>
+
+    <!-- Paragraph na nagpapakilala -->
+    <div class="intro">
+    <p>We offer the finest selection of luxury clothing. Stay tuned for our latest collections!</p>
+    </div>
+    <!-- Please note unpkg.com is unaffiliated with Google Maps Platform. -->
+    <script type="module" src="https://unpkg.com/@googlemaps/extended-component-library@0.6"></script>
+
+    <!-- Uses components from the Extended Component Library; see
+         https://github.com/googlemaps/extended-component-library for more information
+         on these HTML tags and how to configure them. -->
+    <gmpx-api-loader key="AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg" solution-channel="GMP_QB_locatorplus_v10_cABD"></gmpx-api-loader>
+    <gmpx-store-locator map-id="DEMO_MAP_ID"></gmpx-store-locator>
+     <!-- Product Grid Na kung saan tinatawag namen ito para ayusin ang pagkakaayos at layout -->
+    <div class="product-grid">
+
+        <!-- Bawat product container na may larawan, pangalan, presyo, at add-to-cart button -->
+        <!-- Ang bawat add-to-cart button ay tinatawag ng addToCart function na may para makuha ang kanilang detalye -->
+        <div class="product">
+
+         <!-- Image source dito naman namen nilagay ang mga picture ng producto namen para makita ng aming producto -->   
+            <img src="https://i.pinimg.com/564x/f9/d5/fd/f9d5fd73f2cb2002faa49a555569f7fa.jpg" alt="Luxe Signature Crest">
+
+             <!-- Dito naman namen kung saan ay nakapaluob ang aming pangalan ng aming product -->
+            <h2>Luxe Signature Crest Polo</h2>
+             <!-- Paragraph kung saan dito namen nilagay ang aming product price -->
+            <p>$100</p>
+            <button class="add-to-cart" onclick="addToCart('Luxe Signature Crest Polo', 100)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/a6/02/e1/a602e198856a094cd25ad92639f25820.jpg" alt="Elegance Royale Embroidery">
+            <h2>Elegance Royale Embroidery Polo</h2>
+            <p>$200</p>
+            <button class="add-to-cart" onclick="addToCart('Elegance Royale Embroidery Polo', 200)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/77/cb/a6/77cba625edf3f425599738bd89ebdfe7.jpg" alt="Opulent Opal Jacquard">
+            <h2>Opulent Opal Jacquard Polo</h2>
+            <p>$150</p>
+            <button class="add-to-cart" onclick="addToCart('Opulent Opal Jacquard Polo', 150)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/60/97/f5/6097f5bd0dce6c71ec67cb2f43496a40.jpg" alt="Regal Radiance Piqué">
+            <h2>Regal Radiance Piqué Polo</h2>
+            <p>$120</p>
+            <button class="add-to-cart" onclick="addToCart('Regal Radiance Piqué Polo', 120)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/cd/7f/45/cd7f457f75f3278bc2e08604aeba2c77.jpg" alt="Majestic Marble Inlay">
+            <h2>Majestic Marble Inlay Polo</h2>
+            <p>$180</p>
+            <button class="add-to-cart" onclick="addToCart('Majestic Marble Inlay Polo', 180)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/08/68/2c/08682c5512c0aa8462b09d9486d6af78.jpg" alt="Velvet Vogue Crest">
+            <h2>Velvet Vogue Crest Polo</h2>
+            <p>$130</p>
+            <button class="add-to-cart" onclick="addToCart('Velvet Vogue Crest Polo', 130)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/af/21/ec/af21ec1ecb4607b644eee5b6d4629035.jpg" alt="Supreme Silk">
+            <h2>Supreme Silk Polo</h2>
+            <p>$170</p>
+            <button class="add-to-cart" onclick="addToCart('Supreme Silk Polo', 170)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/0e/6b/0b/0e6b0b6800905f9fd496bacfdbe4cec7.jpg" alt="Elite Elysian Embroidery">
+            <h2>Elite Elysian Embroidery Polo</h2>
+            <p>$170</p>
+            <button class="add-to-cart" onclick="addToCart('Elite Elysian Embroidery Polo', 170)">Add to Cart</button>
+        </div>
+
+        <!-- Mga link ng navigation patungo sa iba't ibang webpage at ang class ay ang variable na tinatawag para ma style ito at naglagay den kame ng skip icon para i style ito -->
+        <div class="tops">
+            <a href="tops.html">Tops</box-icon></a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="womenshoes">
+            <a href="womens_shoes.html">Women's Shoes</a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="mensshoes">
+            <a href="mens_shoes.html">Men's Shoes</a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="pantsmen">
+            <a href="men_pants.html">Pants for Men</a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="pantswomen">
+            <a href="women_pants.html">Pants for Women</a><i class='bx bx-skip-next'></i>
+        </div>
+
+        <!-- Ito naman ang Footer na kung saan makikita ito sa pinaka ibaba ng page dito ay naglagay kame ng aming email para kame ay ma contact ng mga sino mang may katanungan at problema sa aming producto -->
+        <footer>
+            <p class="Contact">Contact us at: info@luxeelegance.com</p>
+            <div id="shopping-cart">
+                <h2>Shopping Cart</h2>
+                <ul id="cart-items"></ul>
+                <p class="totals">Total: $<span id="cart-total">0</span></p>
+                <button onclick="checkout()">Checkout</button>
+            </div>
+
+            <!-- Checkout Form dito dito ay kung saan nag declare kame ng mga variable para ma fillup ang mga user na kung saan bibili ang mga ito dito ay naglagay kame ng Name, Address, at Mobile Number -->
+              <div id="checkout-form" style="display: none;">
+                <h2>Checkout</h2>
+                <form id="order-form">
+                  <label for="name">Name:</label>
+                  <input type="text" id="name" required>
+              
+                  <label for="address">Address:</label>
+                  <input id="address" required></input>
+
+                  <label for="mobile">Mobile Number:</label>
+                  <input type="tel" id="mobile" pattern="[0-9]{11}" placeholder="Enter your mobile number" required>
+                
+                  <!-- Submitt Button na kung saan pag tapos na mag order ang customer dito siya mag piplace order -->
+                  <button type="submit" onclick="orderDone()">Place Order</button>
+                </form>
+              </div>
+
+              <!-- Order Confirmation dito ay pag natapos mag place order ng customer ito ay lalabas sa taas ng screen at ito ay mag memessage -->
+              <div id="order-confirmation" style="display: none;">
+                <h2>Order Done!</h2>
+                <p>Thank you for your order. We'll process it soon.</p>
+              </div>
+        </footer>       
+</body>
+</html>

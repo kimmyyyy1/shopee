@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Elegance Couture - Men's Pants</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script>
+        const CONFIGURATION = {
+        "locations": [
+          {"title":"Luxe Elegance Couture","address1":"Blk 33 Lot 15 Cristo Rey, Capas, Tarlac","address2":"Capas, Tarlac, Philippines","coords":{"lat":15.3592276,"lng":120.5323311}},
+          {"title":"Luxe Elegance Couture","address1":"Blk 33 Lot 15 Cristo Rey, Capas, Tarlac","address2":"Capas, Tarlac, Philippines","coords":{"lat":15.3610662,"lng":120.5376303},"placeId":"ChIJ5U3-RgzBljMRPzV72xrubC8"}
+        ],
+        "mapOptions": {"center":{"lat":38.0,"lng":-100.0},"fullscreenControl":true,"mapTypeControl":false,"streetViewControl":false,"zoom":4,"zoomControl":true,"maxZoom":17,"mapId":""},
+        "mapsApiKey": "AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg",
+        "capabilities": {"input":true,"autocomplete":true,"directions":false,"distanceMatrix":true,"details":false,"actions":false}
+      };
+      document.addEventListener('DOMContentLoaded', async () => {
+  await customElements.whenDefined('gmpx-store-locator');
+  const locator = document.querySelector('gmpx-store-locator');
+  locator.configureFromQuickBuilder(CONFIGURATION);
+});
+        let cartItems = [];
+        let cartTotal = 0;
+
+        function addToCart(productName, productPrice) {
+            cartItems.push({ name: productName, price: productPrice });
+            cartTotal += productPrice;
+            updateCartDisplay();
+        }
+
+        function removeCartItem(index) {
+            const removedItem = cartItems.splice(index, 1)[0];
+            cartTotal -= removedItem.price;
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItemsList = document.getElementById("cart-items");
+            const cartTotalDisplay = document.getElementById("cart-total");
+
+            cartItemsList.innerHTML = "";
+
+            cartItems.forEach((item, index) => {
+                const listItem = document.createElement("li");
+                listItem.textContent = `${item.name} - $${item.price}`;
+
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "Remove";
+                removeButton.onclick = () => removeCartItem(index);
+
+                listItem.appendChild(removeButton);
+                cartItemsList.appendChild(listItem);
+            });
+
+            cartTotalDisplay.textContent = cartTotal;
+        }
+
+        function checkout() {
+            document.getElementById("shopping-cart").style.display = "none";
+            document.getElementById("checkout-form").style.display = "block";
+        }
+
+        function orderDone() {
+            const name = document.getElementById("name").value;
+            const address = document.getElementById("address").value;
+            const mobile = document.getElementById("mobile").value;
+
+            
+            alert(`Thank you, ${name}! Your order is confirmed! We'll start processing it right away. Thank you!`);
+
+            cartItems = [];
+            cartTotal = 0;
+            updateCartDisplay();
+            document.getElementById("checkout-form").reset();
+            document.getElementById("order-confirmation").style.display = "block";
+        }
+    </script>
+    <style>
+        html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+gmpx-store-locator {
+  width: 100%;
+  height: 50%;
+
+  /* These parameters customize the appearance of Locator Plus. See the documentation at
+     https://github.com/googlemaps/extended-component-library/blob/main/src/store_locator/README.md
+     for more information. */
+  --gmpx-color-surface: #fff;
+  --gmpx-color-on-surface: #212121;
+  --gmpx-color-on-surface-variant: #757575;
+  --gmpx-color-primary: #1967d2;
+  --gmpx-color-outline: #e0e0e0;
+  --gmpx-fixed-panel-width-row-layout: 28.5em;
+  --gmpx-fixed-panel-height-column-layout: 65%;
+  --gmpx-font-family-base: "Roboto", sans-serif;
+  --gmpx-font-family-headings: "Roboto", sans-serif;
+  --gmpx-font-size-base: 0.875rem;
+  --gmpx-hours-color-open: #188038;
+  --gmpx-hours-color-closed: #d50000;
+  --gmpx-rating-color: #ffb300;
+  --gmpx-rating-color-empty: #e0e0e0;
+}
+        body {
+            font-family: monospace;
+            margin: 0;
+            padding: 0;
+            background-color: #D0AB99;
+        }
+        
+        h1 {
+            margin-top: 20px;
+            text-align: center;
+            color: #533317;
+            text-shadow: 4px 2px 2px grey;
+            font-size: 75px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        h2{
+            font-family: 'Courier New', Courier, monospace;    
+        }
+
+        p {
+            text-align: center;
+            font-family: bold;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 10px 0;
+            
+        }
+        .product {
+            width: calc(25% - 40px);
+            text-align: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-sizing: border-box;
+            margin: 20px;
+        }
+        .product p {
+            margin: 10px 0;
+        }
+        .product button {
+            background-color: #ff0000;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .product button:hover {
+            background-color: #cc0000;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        footer {
+            background-color: #D4C7AF;
+            color: #000000;
+            text-align: center;
+            padding: 10px;
+            bottom: 0;
+            width: 100%;
+            margin-top: 10px;
+            font-size: larger;
+            box-shadow: 0 0 2px black;
+        }
+        
+        .tops a,
+        .womenshoes a,
+        .mensshoes a, 
+        .pantswomen a,
+        .polo-shirt a{
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 2px 2px 2px rgb(0, 0, 0);
+            font-size: 24px;
+            padding: 10px;
+            position: relative;
+        }
+
+        .tops
+        .womenshoes
+        .mensshoes
+        .polo-shirt
+        .pantswomen{
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 2px 2px 2px rgb(0, 0, 0);
+        }
+
+        .tops a::after,
+        .womenshoes a::after,
+        .mensshoes a::after,
+        .polo-shirt a::after,
+        .pantswomen a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgb(0, 0, 0);
+            height: 3px;
+            transform: scale(0);
+            transition: 0.7s transform cubic-bezier(0.06, 0.9, 0.28, 1);
+        }
+
+        .tops a:hover::after,
+        .womenshoes a:hover::after,
+        .mensshoes a:hover::after,
+        .polo-shirt a:hover::after,
+        .pantswomen a:hover::after {
+            transform: scale(1);
+        }
+        .intro{
+            font-size: 25px;
+            color: #000;
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <h1>Discover Luxe: Exclusive Men's Pants Collection</h1>
+    <hr>
+    <p class="intro">Elevate your style with our exquisite collection of men's pants. Luxe Elegance Couture brings you the epitome of sophistication and comfort.</p>
+    <!-- Please note unpkg.com is unaffiliated with Google Maps Platform. -->
+    <script type="module" src="https://unpkg.com/@googlemaps/extended-component-library@0.6"></script>
+
+    <!-- Uses components from the Extended Component Library; see
+         https://github.com/googlemaps/extended-component-library for more information
+         on these HTML tags and how to configure them. -->
+    <gmpx-api-loader key="AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg" solution-channel="GMP_QB_locatorplus_v10_cABD"></gmpx-api-loader>
+    <gmpx-store-locator map-id="DEMO_MAP_ID"></gmpx-store-locator>
+    <div class="product-grid">
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/0a/75/44/0a7544b0419bc0ac02ce8ab95938c89e.jpg" alt="Elite Tailored Wool Trousers">
+            <h2>Elite Tailored Wool</h2>
+            <p>$100</p>
+            <button class="add-to-cart" onclick="addToCart('Elite Tailored Wool Trousers', 100)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/39/be/dc/39bedc822873ce162eaec39ce8a0d0c5.jpg" alt="Sophisticated Silk Blend Dress Pants">
+            <h2>Sophisticated Silk Blend</h2>
+            <p>$200</p>
+            <button class="add-to-cart" onclick="addToCart('Sophisticated Silk Blend Dress Pants', 200)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/f0/33/2f/f0332fc200a72291a3fba8de535120e3.jpg" alt="Velvet Touch Formal Tuxedo Pants">
+            <h2>Velvet Touch Formal Tuxedo</h2>
+            <p>$150</p>
+            <button class="add-to-cart" onclick="addToCart('Velvet Touch Formal Tuxedo Pants', 150)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/02/37/8a/02378a567c960e99af63921fb9909c16.jpg" alt="Classic Checkered Woolen Slacks">
+            <h2>Classic Checkered Woolen</h2>
+            <p>$120</p>
+            <button class="add-to-cart" onclick="addToCart('Classic Checkered Woolen Slacks', 120)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/37/9b/3e/379b3e8d347b4cbf53eca82b8cd1ff7e.jpg" alt="Elegance Embroidered Pinstripe Trousers">
+            <h2>Elegance Embroidered Pinstripe</h2>
+            <p>$180</p>
+            <button class="add-to-cart" onclick="addToCart('Elegance Embroidered Pinstripe Trousers', 180)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/63/dd/4e/63dd4ee0a7e7cb18a07a8ecd1302418d.jpg" alt="Supreme Linen Blend Formal Bottoms">
+            <h2>Supreme Linen Blend Formal</h2>
+            <p>$130</p>
+            <button class="add-to-cart" onclick="addToCart('Supreme Linen Blend Formal Bottoms', 130)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/736x/75/1b/1b/751b1ba7975a2b953aada76863040b24.jpg" alt="Classic Tailored Checkered Dress Pants">
+            <h2>Classic Tailored Checkered</h2>
+            <p>$170</p>
+            <button class="add-to-cart" onclick="addToCart('Classic Tailored Checkered Dress Pants', 170)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="https://i.pinimg.com/564x/e0/58/5a/e0585adfa85e29189bba024ecc43688c.jpg" alt="Luxe Jacquard Textured Formal Trousers">
+            <h2>Luxe Jacquard Textured Formal</h2>
+            <p>$170</p>
+            <button class="add-to-cart" onclick="addToCart('Luxe Jacquard Textured Formal Trousers', 170)">Add to Cart</button>
+        </div>
+        <div class="tops">
+            <a href="tops.html">Tops</box-icon></a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="womenshoes">
+            <a href="womens_shoes.html">Women's Shoes</a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="mensshoes">
+            <a href="mens_shoes.html">Men's Shoes</a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="polo-shirt">
+            <a href="polo_shirt.html">Polo Shirt</a><i class='bx bx-skip-next'></i>
+        </div>
+        <div class="pantswomen">
+            <a href="women_pants.html">Pants for Women</a><i class='bx bx-skip-next'></i>
+        </div>
+        <footer>
+            <p>Contact us at: info@luxeelegance.com</p>
+            <div id="shopping-cart">
+                <h2>Shopping Cart</h2>
+                <ul id="cart-items"></ul>
+                <p>Total: $<span id="cart-total">0</span></p>
+                <button onclick="checkout()">Checkout</button>
+            </div>
+              <div id="checkout-form" style="display: none;">
+                <h2>Checkout</h2>
+                <form id="order-form">
+                  <label for="name">Name:</label>
+                  <input type="text" id="name" required>
+
+                  <label for="address">Address:</label>
+                  <input id="address" required></input>
+
+                  <label for="mobile">Mobile Number:</label>
+                  <input type="tel" id="mobile" pattern="[0-9]{11}" placeholder="Enter your mobile number" required>
+
+                  <button type="submit" onclick="orderDone()">Place Order</button>
+                </form>
+              </div>
+              <div id="order-confirmation" style="display: none;">
+                <h2>Order Done!</h2>
+                <p>Thank you for your order. We'll process it soon.</p>
+              </div>
+        </footer>
+</body>
+</html>
